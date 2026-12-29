@@ -1,0 +1,21 @@
+name: Put the game online
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+    steps:
+      - run: curl -fsSL -o g.zip https://raw.githubusercontent.com/andrew3030-hack/andrew-games/main/andrew-games-site.zip
+      - run: unzip -q g.zip "tidy-gulp/*" -d all
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: all/tidy-gulp
+      - uses: actions/deploy-pages@v4
